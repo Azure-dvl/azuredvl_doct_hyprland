@@ -13,8 +13,8 @@ hl.bind(var_main .. " + O", hl.dsp.exec_cmd("kitty opencode"))
 -- hl.bind(var_main .. " + H", hl.dsp.exec_cmd("kitty tty-clock -c -C 4"))
 
 -- Screenshot
-hl.bind("Print", hl.dsp.exec_cmd("grimblast --notify copy output"))
-hl.bind(var_mod .. " + Print", hl.dsp.exec_cmd("grimblast --notify --freeze copy area"))
+hl.bind("Print", hl.dsp.exec_cmd("grimblast --notify copysave output"))
+hl.bind(var_mod .. " + Print", hl.dsp.exec_cmd("grimblast --notify --freeze copysave area"))
 
 -- LockScreen
 hl.bind(var_main .. " + L", hl.dsp.exec_cmd("hyprlock"))

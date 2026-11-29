@@ -18,6 +18,3 @@ hl.config({
 })
 
 require("window_rule")
-
--- HyprMod managed settings
-require("hyprland-gui")

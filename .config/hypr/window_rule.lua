@@ -22,6 +22,7 @@ hl.window_rule({
     },
     no_focus = true,
 })
+
 hl.window_rule({
     name = "move-hyprland-run",
     match = {
@@ -29,6 +30,23 @@ hl.window_rule({
     },
     move = "20 monitor_h-120",
     float = true,
+})
+
+-- Conky
+hl.window_rule({
+    name = "conky-gallery-dp1",
+    match = {
+        class = "^(ConkyGallery)$",
+        title = "^(conky-gallery)$"
+    },
+    monitor = "DP-1",          
+    float = true,              
+    move = { "20", "100%-20" },
+    size = { "300", "300" },   
+    noborder = on,          
+    norounding = on,        
+    -- layer = "background",      
+    no_focus = true            
 })
 
 -- Reglas para ventanas de diálogo de Thunar
@@ -105,6 +123,16 @@ hl.window_rule({
     center = true
 })
 
+-- Cava
+hl.window_rule({
+    match = {
+        class = "^(kitty)$",
+        title = "^(cava)$"
+    },
+    float = true,
+    size = "912 96",
+})
+
 -- Hypr File Manager
 hl.window_rule({
     name = "hyprfm",
@@ -132,6 +160,12 @@ hl.window_rule({
 })
 hl.window_rule({
     match = {
+        class = "^(xarchiver)$",
+    },
+    tag = "+common",
+})
+hl.window_rule({
+    match = {
         class = "^(dev.hyprfm.HyprFM)$",
     },
     tag = "+common",
@@ -150,6 +184,12 @@ hl.window_rule({
 })
 hl.window_rule({
     match = {
+        class = "^(ferdium)$",
+    },
+    tag = "+chat",
+})
+hl.window_rule({
+    match = {
         class = "^(org.mozilla.Thunderbird)$",
     },
     tag = "+chat",
@@ -163,6 +203,12 @@ hl.window_rule({
 hl.window_rule({
     match = {
         class = "^(code)$",
+    },
+    tag = "+code",
+})
+hl.window_rule({
+    match = {
+        class = "^(com.microsoft.VSCode)$",
     },
     tag = "+code",
 })

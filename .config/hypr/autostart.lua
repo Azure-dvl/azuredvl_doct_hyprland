@@ -22,6 +22,7 @@ end)
 -- Programs
 hl.on("hyprland.start", function()
     hl.exec_cmd("kitty")
+    hl.exec_cmd("conky -c ~/.config/conky/conky-gallery.conf &")
 end)
 
 -- Cliphboard

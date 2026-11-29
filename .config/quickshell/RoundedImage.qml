@@ -7,6 +7,7 @@ Item {
   property url source: ""
   property real radius: 0
   property int fillMode: Image.PreserveAspectFit
+  readonly property int status: image.status
 
   smooth: true
 

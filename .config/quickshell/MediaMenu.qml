@@ -121,6 +121,22 @@ Scope {
 
                   Layout.alignment: Qt.AlignHCenter
 
+                  // Placeholder cuando el player no expone arte de la pista.
+                  Rectangle {
+                    anchors.fill: parent
+                    radius: 7
+                    color: root.theme.bgSurface
+
+                    Text {
+                      anchors.centerIn: parent
+                      text: "󰦢"
+                      color: root.theme.textMuted
+                      font.pixelSize: 80
+                      font.family: root.theme.currentFamily
+                      visible: Players.player.trackArtUrl == "" || img.status != Image.Ready
+                    }
+                  }
+
                   RoundedImage {
                     id: img
                     source: Players.player.trackArtUrl
@@ -131,9 +147,26 @@ Scope {
 
                     radius: 7
 
-                    ProgressBar {
-                      anchors.fill: parent
-                      // radius: parent.radius
+                    visible: Players.player.trackArtUrl != "" && status == Image.Ready
+                  }
+
+                  Rectangle {
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    anchors.bottom: parent.bottom
+                    height: 4
+
+                    Rectangle {
+                      anchors.left: parent.left
+                      anchors.top: parent.top
+                      anchors.bottom: parent.bottom
+                      width: parent.width * (Players.player.length > 0
+                        ? Math.max(0, Math.min(1, Players.player.position / Players.player.length))
+                        : 0)
+                      color: root.theme.accentPrimary
+                      radius: 2
+
+                      Behavior on width { NumberAnimation { duration: 200 } }
                     }
                   }
 
